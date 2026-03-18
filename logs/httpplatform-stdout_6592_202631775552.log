@@ -1,0 +1,11 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:2171
+Press CTRL+C to quit
+127.0.0.1 - - [17/Mar/2026 15:55:53] "GET /CDAT_MCS_Data HTTP/1.1" 200 -
+127.0.0.1 - - [17/Mar/2026 15:55:53] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [17/Mar/2026 15:56:08] "GET /CDAT_MCS_Data/?operation_name_search=&page_size=200&sort_by=resource_&sort_dir=asc HTTP/1.1" 200 -
+127.0.0.1 - - [17/Mar/2026 15:56:08] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [17/Mar/2026 15:56:25] "GET /CDAT_MCS_Data/ HTTP/1.1" 200 -
+127.0.0.1 - - [17/Mar/2026 15:56:25] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MCS Data Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon" />
+    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+
+<body>
+    <div class="page-glow glow-left"></div>
+    <div class="page-glow glow-right"></div>
+
+    <main class="layout">
+        <header class="hero">
+            <div class="header-actions">
+                <a class="top-btn export-btn" href="{{ url_for('export_csv') }}" title="Download source CSV">
+                    <i class="bi bi-download icon-inline" aria-hidden="true"></i>
+                    Export CSV
+                </a>
+                <a class="top-btn report-btn"
+                    href="mailto:wanji.chen@intel.com?subject=MCS%20Dashboard%20Issue%20Report&body=Hi%20Wanji%2C%0A%0AI%20found%20an%20issue%20in%20the%20MCS%20Data%20Dashboard.%0A%0AIssue%20details%3A%0A-%20%0A-%20%0A%0AThanks%2C"
+                    title="Report an issue through Outlook">
+                    <i class="bi bi-envelope-paper icon-inline" aria-hidden="true"></i>
+                    Report Issue
+                </a>
+            </div>
+            <h1>
+                <a class="title-link" href="#" id="dashboard-title"><i class="bi bi-speedometer2 icon-inline"
+                        aria-hidden="true"></i>MCS Data Dashboard</a>
+                <span class="last-refresh"><i class="bi bi-clock-history refresh-icon" aria-hidden="true"></i>Last
+                    refresh: {{ last_refresh }}</span>
+            </h1>
+
+        </header>
+
+        <section class="panel">
+            <form class="filters" method="get" action="{{ url_for('dashboard') }}">
+                <div class="field">
+                    <label for="prodgroup3"><i class="bi bi-box-seam filter-icon"
+                            aria-hidden="true"></i>PRODGROUP3</label>
+                    <details class="multi-dropdown" id="prodgroup3">
+                        <summary>
+                            {% if request_params.prodgroup3 %}
+                            {{ request_params.prodgroup3|length }} selected
+                            {% else %}
+                            Select Prodgroup3
+                            {% endif %}
+                        </summary>
+                        <div class="options-panel">
+                            <input class="option-search" type="text" placeholder="Search options" />
+                            {% for value in filter_values.prodgroup3 %}
+                            <label class="option-row">
+                                <input type="checkbox" name="prodgroup3" value="{{ value }}" {% if value in
+                                    request_params.prodgroup3 %}checked{% endif %} />
+                                <span>{{ value }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </details>
+                </div>
+
+                <div class="field">
+                    <label for="operation"><i class="bi bi-diagram-3 filter-icon"
+                            aria-hidden="true"></i>OPERATION</label>
+                    <details class="multi-dropdown" id="operation">
+                        <summary>
+                            {% if request_params.operation %}
+                            {{ request_params.operation|length }} selected
+                            {% else %}
+                            Select Operations
+                            {% endif %}
+                        </summary>
+                        <div class="options-panel">
+                            <input class="option-search" type="text" placeholder="Search options" />
+                            {% for value in filter_values.operation %}
+                            <label class="option-row">
+                                <input type="checkbox" name="operation" value="{{ value }}" {% if value in
+                                    request_params.operation %}checked{% endif %} />
+                                <span>{{ value }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </details>
+                </div>
+
+                <div class="field">
+                    <label for="operation_name_search"><i class="bi bi-search filter-icon"
+                            aria-hidden="true"></i>OPERATION_DESC</label>
+                    <input id="operation_name_search" name="operation_name_search" type="text"
+                        placeholder="Search operation name" value="{{ request_params.operation_name_search }}" />
+                </div>
+
+                <div class="field">
+                    <label for="resource_"><i class="bi bi-hdd-network filter-icon"
+                            aria-hidden="true"></i>RESOURCE</label>
+                    <details class="multi-dropdown" id="resource_">
+                        <summary>
+                            {% if request_params.resource_ %}
+                            {{ request_params.resource_|length }} selected
+                            {% else %}
+                            Select Resources
+                            {% endif %}
+                        </summary>
+                        <div class="options-panel">
+                            <input class="option-search" type="text" placeholder="Search options" />
+                            {% for value in filter_values.resource_ %}
+                            <label class="option-row">
+                                <input type="checkbox" name="resource_" value="{{ value }}" {% if value in
+                                    request_params.resource_ %}checked{% endif %} />
+                                <span>{{ value }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </details>
+                </div>
+
+                <div class="field small">
+                    <label for="page_size"><i class="bi bi-list-ol filter-icon" aria-hidden="true"></i>Rows</label>
+                    <select id="page_size" name="page_size">
+                        {% for size in [25, 50, 100, 200] %}
+                        <option value="{{ size }}" {% if size==page_size %}selected{% endif %}>{{ size }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <input type="hidden" name="sort_by" value="{{ request_params.sort_by }}" />
+                <input type="hidden" name="sort_dir" value="{{ request_params.sort_dir }}" />
+
+                <div class="field action-field">
+                    <label class="ghost-label" aria-hidden="true">Action</label>
+                    <a class="btn secondary" href="{{ url_for('dashboard') }}"><i
+                            class="bi bi-arrow-clockwise icon-inline" aria-hidden="true"></i>Reset</a>
+                    <button class="btn" type="submit" title="Apply selected filters">
+                        <i class="bi bi-funnel icon-inline" aria-hidden="true"></i>
+                        Apply
+                    </button>
+                </div>
+            </form>
+
+            <div class="table-meta">
+                <p><i class="bi bi-table icon-inline" aria-hidden="true"></i>Showing page {{ page }} of {{ total_pages
+                    }}
+                    with {{ total_rows | num(0) }} filtered rows.</p>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            {% for column in columns %}
+                            {% set next_dir = 'asc' if request_params.sort_by == column and request_params.sort_dir ==
+                            'desc' else 'desc' %}
+                            <th>
+                                <a href="{{ url_for('dashboard', prodgroup3=request_params.prodgroup3, operation=request_params.operation, operation_name_search=request_params.operation_name_search, resource_=request_params.resource_, page_size=page_size, sort_by=column, sort_dir=next_dir, page=1) }}"
+                                    class="sort-link">
+                                    {{ 'GU%' if column == 'gu' else column.replace('_', ' ').upper() }}
+                                    {% if request_params.sort_by == column %}
+                                    <span class="sort-indicator">{{ '↓' if request_params.sort_dir == 'desc' else '↑'
+                                        }}</span>
+                                    {% endif %}
+                                </a>
+                            </th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in rows %}
+                        <tr>
+                            {% for column in columns %}
+                            <td>
+                                {% if column in ['gu', 'lot_sampling'] %}
+                                {{ row[column] | pct }}
+                                {% else %}
+                                {{ row[column] }}
+                                {% endif %}
+                            </td>
+                            {% endfor %}
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="{{ columns|length }}">No rows matched your filters.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <nav class="pagination" aria-label="Pagination">
+                <a class="page-btn {% if page <= 1 %}disabled{% endif %}"
+                    href="{{ url_for('dashboard', prodgroup3=request_params.prodgroup3, operation=request_params.operation, operation_name_search=request_params.operation_name_search, resource_=request_params.resource_, page_size=page_size, sort_by=request_params.sort_by, sort_dir=request_params.sort_dir, page=page-1) }}">
+                    <i class="bi bi-arrow-left-short icon-inline" aria-hidden="true"></i>
+                    Previous
+                </a>
+                <span>Page {{ page }} / {{ total_pages }}</span>
+                <a class="page-btn {% if page >= total_pages %}disabled{% endif %}"
+                    href="{{ url_for('dashboard', prodgroup3=request_params.prodgroup3, operation=request_params.operation, operation_name_search=request_params.operation_name_search, resource_=request_params.resource_, page_size=page_size, sort_by=request_params.sort_by, sort_dir=request_params.sort_dir, page=page+1) }}">
+                    Next
+                    <i class="bi bi-arrow-right-short icon-inline" aria-hidden="true"></i>
+                </a>
+            </nav>
+
+            <p class="panel-note">Visualization of IE Capacity Data for Manufacturing Operations</p>
+        </section>
+    </main>
+
+    <script>
+        const filterForm = document.querySelector(".filters");
+        if (filterForm) {
+            // For multi-select dropdowns: don't submit on each checkbox click.
+            // Instead, submit once when the dropdown closes (user completed selection).
+            const multiDropdowns = filterForm.querySelectorAll("details.multi-dropdown");
+            multiDropdowns.forEach((dropdown) => {
+                let lastSerialized = "";
+
+                const serialize = () => {
+                    // Serialize all current form fields (including checkboxes).
+                    const data = new FormData(filterForm);
+                    const pairs = [];
+                    for (const [k, v] of data.entries()) {
+                        pairs.push(`${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`);
+                    }
+                    pairs.sort();
+                    return pairs.join("&");
+                };
+
+                dropdown.addEventListener("toggle", () => {
+                    // When opened, capture state.
+                    if (dropdown.open) {
+                        lastSerialized = serialize();
+                        return;
+                    }
+
+                    // When closed, submit if anything changed.
+                    const currentSerialized = serialize();
+                    if (lastSerialized && currentSerialized !== lastSerialized) {
+                        filterForm.submit();
+                    }
+                });
+            });
+
+            // Close dropdowns when clicking anywhere outside them.
+            document.addEventListener("click", (event) => {
+                const target = event.target;
+                if (!(target instanceof Node)) {
+                    return;
+                }
+
+                multiDropdowns.forEach((dropdown) => {
+                    if (!dropdown.open) {
+                        return;
+                    }
+                    if (!dropdown.contains(target)) {
+                        dropdown.open = false;
+                    }
+                });
+            });
+
+            // For non-multi-select controls (search field, page size, etc.) submit on change.
+            filterForm.addEventListener("change", (event) => {
+                const target = event.target;
+                if (!(target instanceof HTMLInputElement || target instanceof HTMLSelectElement)) {
+                    return;
+                }
+
+                // Don't submit while typing within option search.
+                if (target.classList.contains("option-search")) {
+                    return;
+                }
+
+                // Don't submit for checkbox changes (handled on dropdown close).
+                if (target instanceof HTMLInputElement && target.type === "checkbox") {
+                    return;
+                }
+
+                filterForm.submit();
+            });
+
+            const optionSearches = filterForm.querySelectorAll(".option-search");
+            optionSearches.forEach((searchInput) => {
+                searchInput.addEventListener("input", () => {
+                    const panel = searchInput.closest(".options-panel");
+                    if (!panel) {
+                        return;
+                    }
+
+                    const query = searchInput.value.trim().toLowerCase();
+                    const options = panel.querySelectorAll(".option-row");
+
+                    options.forEach((option) => {
+                        const text = option.textContent.toLowerCase();
+                        option.style.display = text.includes(query) ? "flex" : "none";
+                    });
+                });
+            });
+        }
+
+        const dashboardTitle = document.getElementById("dashboard-title");
+        if (dashboardTitle) {
+            dashboardTitle.addEventListener("click", (event) => {
+                event.preventDefault();
+                window.location.reload();
+            });
+        }
+    </script>
+</body>
+
+</html>

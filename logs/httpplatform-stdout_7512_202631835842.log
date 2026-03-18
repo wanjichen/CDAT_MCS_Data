@@ -1,0 +1,22 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:8472
+Press CTRL+C to quit
+127.0.0.1 - - [18/Mar/2026 11:58:44] "GET /CDAT_MCS_Data HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 11:59:10] "GET /CDAT_MCS_Data HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 11:59:11] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 11:59:17] "GET /CDAT_MCS_Data HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 11:59:17] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Mar/2026 11:59:30] "GET /CDAT_MCS_Data/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 11:59:30] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Mar/2026 11:59:32] "GET /CDAT_MCS_Data/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 11:59:32] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Mar/2026 11:59:40] "GET /CDAT_MCS_Data/static/favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 11:59:40] "GET /CDAT_MCS_Data/static/favicon.ico HTTP/1.1" 304 -
+127.0.0.1 - - [18/Mar/2026 12:00:06] "GET /CDAT_MCS_Data/?prodgroup3=ICK&operation_name_search=&page_size=50&sort_by=resource_&sort_dir=asc HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 12:00:06] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Mar/2026 12:00:14] "GET /CDAT_MCS_Data/?prodgroup3=ICK&operation=1960&operation_name_search=&page_size=50&sort_by=resource_&sort_dir=asc HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 12:00:14] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Mar/2026 12:12:21] "GET /CDAT_MCS_Data/?prodgroup3=ICK&operation=1960&operation_name_search=&page_size=25&sort_by=resource_&sort_dir=asc HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 12:12:21] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -

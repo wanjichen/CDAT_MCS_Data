@@ -1,0 +1,37 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:15834
+Press CTRL+C to quit
+127.0.0.1 - - [18/Mar/2026 09:49:03] "GET /CDAT_MCS_Data HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 09:49:04] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 09:49:05] "GET /CDAT_MCS_Data HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 09:49:06] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Mar/2026 09:49:08] "GET /CDAT_MCS_Data HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 09:49:08] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Mar/2026 09:49:19] "GET /CDAT_MCS_Data HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 09:49:19] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 09:49:34] "GET /CDAT_MCS_Data/static/favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 09:49:35] "GET /CDAT_MCS_Data/static/favicon.ico HTTP/1.1" 304 -
+127.0.0.1 - - [18/Mar/2026 10:09:42] "GET /CDAT_MCS_Data HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 10:09:42] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 10:09:51] "GET /CDAT_MCS_Data/?prodgroup3=ARLH682&operation_name_search=&page_size=50&sort_by=resource_&sort_dir=asc HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 10:09:51] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Mar/2026 10:10:02] "GET /CDAT_MCS_Data/?prodgroup3=ARLH682&operation_name_search=&page_size=50&sort_by=operation&sort_dir=desc&page=1 HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 10:10:02] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Mar/2026 10:10:50] "GET /CDAT_MCS_Data/?prodgroup3=ARLH682&operation_name_search=&page_size=50&sort_by=operation&sort_dir=asc&page=1 HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 10:10:50] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Mar/2026 10:10:58] "GET /CDAT_MCS_Data/?prodgroup3=ARLH682&operation=1204&operation_name_search=&page_size=50&sort_by=operation&sort_dir=asc HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 10:10:58] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Mar/2026 10:11:19] "GET /CDAT_MCS_Data/?prodgroup3=ARLH682&operation_name_search=&page_size=50&sort_by=operation&sort_dir=asc HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 10:11:19] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Mar/2026 10:11:30] "GET /CDAT_MCS_Data/?prodgroup3=ARLH682&operation=2133&operation_name_search=&page_size=50&sort_by=operation&sort_dir=asc HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 10:11:30] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Mar/2026 10:11:51] "GET /CDAT_MCS_Data/?prodgroup3=ARLH682&operation=2133&operation_name_search=&page_size=50&sort_by=operation&sort_dir=asc HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 10:11:51] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Mar/2026 10:12:17] "GET /CDAT_MCS_Data/?prodgroup3=ARLH682&operation_name_search=&page_size=50&sort_by=operation&sort_dir=asc HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 10:12:18] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Mar/2026 10:12:39] "GET /CDAT_MCS_Data/?prodgroup3=ARLH682&operation_name_search=&resource_=HXVab&resource_=HXVaf&page_size=50&sort_by=operation&sort_dir=asc HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 10:12:40] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Mar/2026 10:13:43] "GET /CDAT_MCS_Data/?prodgroup3=ARLH682&operation_name_search=&resource_=HXVab&resource_=HXVaf&resource_=STHb&resource_=STHd&resource_=STHg&resource_=STHi&resource_=STHj&resource_=STHm&resource_=STHn&resource_=STHp&page_size=50&sort_by=operation&sort_dir=asc HTTP/1.1" 200 -
+127.0.0.1 - - [18/Mar/2026 10:13:43] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
