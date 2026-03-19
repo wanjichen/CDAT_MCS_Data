@@ -37,7 +37,9 @@
             <h1>
                 <a class="title-link" href="#" id="dashboard-title"><i class="bi bi-speedometer2 icon-inline"
                         aria-hidden="true"></i>MCS Data Dashboard</a>
-                <span class="last-refresh"><i class="bi bi-clock-history refresh-icon" aria-hidden="true"></i>Last
+                <span class="last-refresh"
+                    title="Please contact Chen, Wanji if the data hasn't been refreshed over 2 weeks."><i
+                        class="bi bi-clock-history refresh-icon" aria-hidden="true"></i>Last
                     refresh: {{ last_refresh }}</span>
             </h1>
 
@@ -140,10 +142,6 @@
                     <label class="ghost-label" aria-hidden="true">Action</label>
                     <a class="btn secondary" href="{{ url_for('dashboard') }}"><i
                             class="bi bi-arrow-clockwise icon-inline" aria-hidden="true"></i>Reset</a>
-                    <button class="btn" type="submit" title="Apply selected filters">
-                        <i class="bi bi-funnel icon-inline" aria-hidden="true"></i>
-                        Apply
-                    </button>
                 </div>
             </form>
 
