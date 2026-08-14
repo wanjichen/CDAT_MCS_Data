@@ -82,7 +82,7 @@ class DataStore:
                 row["_euph"] = euph
                 self.rows.append(row)
 
-        for key in ["prodgroup3", "operation", "resource_"]:
+        for key in ["prodgroup3", "dlcp_proc", "operation", "resource_"]:
             values = sorted({row.get(key, "")
                             for row in self.rows if row.get(key, "")})
             self.filter_values[key] = values
@@ -146,6 +146,8 @@ def dashboard() -> str:
 
     prodgroup3 = [v.strip()
                   for v in request.args.getlist("prodgroup3") if v.strip()]
+    dlcp_proc = [v.strip()
+                 for v in request.args.getlist("dlcp_proc") if v.strip()]
     operation = [v.strip()
                  for v in request.args.getlist("operation") if v.strip()]
     operation_name_search = request.args.get(
@@ -166,6 +168,9 @@ def dashboard() -> str:
         prodgroup3_set = set(prodgroup3)
         filtered = [r for r in filtered if r.get(
             "prodgroup3") in prodgroup3_set]
+    if dlcp_proc:
+        dlcp_proc_set = set(dlcp_proc)
+        filtered = [r for r in filtered if r.get("dlcp_proc") in dlcp_proc_set]
     if operation:
         operation_set = set(operation)
         filtered = [r for r in filtered if r.get("operation") in operation_set]
@@ -199,6 +204,7 @@ def dashboard() -> str:
 
     request_params = {
         "prodgroup3": prodgroup3,
+    "dlcp_proc": dlcp_proc,
         "operation": operation,
         "operation_name_search": operation_name_search,
         "resource_": resource_,

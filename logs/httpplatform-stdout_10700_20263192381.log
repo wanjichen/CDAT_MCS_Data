@@ -1,0 +1,23 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:12665
+Press CTRL+C to quit
+127.0.0.1 - - [19/Mar/2026 10:38:03] "GET /CDAT_MCS_Data HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 10:38:03] "GET /CDAT_MCS_Data/ HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 10:38:03] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [19/Mar/2026 10:38:03] "GET /CDAT_MCS_Data/static/favicon.ico HTTP/1.1" 304 -
+127.0.0.1 - - [19/Mar/2026 10:38:03] "GET /CDAT_MCS_Data/static/favicon.ico HTTP/1.1" 304 -
+127.0.0.1 - - [19/Mar/2026 10:38:06] "GET /CDAT_MCS_Data HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 10:38:07] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [19/Mar/2026 10:38:07] "GET /CDAT_MCS_Data/static/favicon.ico HTTP/1.1" 304 -
+127.0.0.1 - - [19/Mar/2026 10:38:07] "GET /CDAT_MCS_Data/static/favicon.ico HTTP/1.1" 304 -
+127.0.0.1 - - [19/Mar/2026 10:38:11] "GET /CDAT_MCS_Data/ HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 10:38:13] "GET /CDAT_MCS_Data HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 10:38:14] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 10:38:14] "GET /CDAT_MCS_Data/static/favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 10:38:15] "GET /CDAT_MCS_Data/static/favicon.ico HTTP/1.1" 304 -
+127.0.0.1 - - [19/Mar/2026 10:41:58] "GET /CDAT_MCS_Data/?operation_name_search=&resource_=HXVab&resource_=HXVaf&page_size=50&sort_by=resource_&sort_dir=asc HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 10:41:58] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [19/Mar/2026 10:42:06] "GET /CDAT_MCS_Data/ HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 10:42:07] "GET /CDAT_MCS_Data/static/styles.css HTTP/1.1" 304 -

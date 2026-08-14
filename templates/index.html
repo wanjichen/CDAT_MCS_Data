@@ -37,9 +37,7 @@
             <h1>
                 <a class="title-link" href="#" id="dashboard-title"><i class="bi bi-speedometer2 icon-inline"
                         aria-hidden="true"></i>MCS Data Dashboard</a>
-                <span class="last-refresh"
-                    title="Please contact Chen, Wanji if the data hasn't been refreshed over 2 weeks."><i
-                        class="bi bi-clock-history refresh-icon" aria-hidden="true"></i>Last
+                <span class="last-refresh"><i class="bi bi-clock-history refresh-icon" aria-hidden="true"></i>Last
                     refresh: {{ last_refresh }}</span>
             </h1>
 
@@ -64,6 +62,30 @@
                             <label class="option-row">
                                 <input type="checkbox" name="prodgroup3" value="{{ value }}" {% if value in
                                     request_params.prodgroup3 %}checked{% endif %} />
+                                <span>{{ value }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </details>
+                </div>
+
+                <div class="field">
+                    <label for="dlcp_proc"><i class="bi bi-sliders2-vertical filter-icon"
+                            aria-hidden="true"></i>DLCP</label>
+                    <details class="multi-dropdown" id="dlcp_proc">
+                        <summary>
+                            {% if request_params.dlcp_proc %}
+                            {{ request_params.dlcp_proc|length }} selected
+                            {% else %}
+                            Select DLCP
+                            {% endif %}
+                        </summary>
+                        <div class="options-panel">
+                            <input class="option-search" type="text" placeholder="Search options" />
+                            {% for value in filter_values.dlcp_proc %}
+                            <label class="option-row">
+                                <input type="checkbox" name="dlcp_proc" value="{{ value }}" {% if value in
+                                    request_params.dlcp_proc %}checked{% endif %} />
                                 <span>{{ value }}</span>
                             </label>
                             {% endfor %}
@@ -145,6 +167,57 @@
                 </div>
             </form>
 
+            {% set has_filters = request_params.prodgroup3 or request_params.dlcp_proc or request_params.operation or request_params.resource_ or request_params.operation_name_search %}
+            {% if has_filters %}
+            <div class="selected-filters" aria-label="Selected filters">
+                <div class="selected-filters__label">
+                    <i class="bi bi-funnel-fill" aria-hidden="true"></i>
+                    Selected:
+                </div>
+                <div class="selected-filters__chips">
+                    {% for v in request_params.prodgroup3 %}
+                    <a class="chip" href="{{ url_for('dashboard', operation=request_params.operation, operation_name_search=request_params.operation_name_search, resource_=request_params.resource_, page_size=page_size, sort_by=request_params.sort_by, sort_dir=request_params.sort_dir, page=1) }}" title="Remove PRODGROUP3={{ v }}">
+                        <span class="chip__key">PRODGROUP3</span>
+                        <span class="chip__value">{{ v }}</span>
+                        <span class="chip__x" aria-hidden="true">×</span>
+                    </a>
+                    {% endfor %}
+
+                    {% for v in request_params.dlcp_proc %}
+                    <a class="chip" href="{{ url_for('dashboard', prodgroup3=request_params.prodgroup3, operation=request_params.operation, operation_name_search=request_params.operation_name_search, resource_=request_params.resource_, page_size=page_size, sort_by=request_params.sort_by, sort_dir=request_params.sort_dir, page=1) }}" title="Remove DLCP={{ v }}">
+                        <span class="chip__key">DLCP</span>
+                        <span class="chip__value">{{ v }}</span>
+                        <span class="chip__x" aria-hidden="true">×</span>
+                    </a>
+                    {% endfor %}
+
+                    {% for v in request_params.operation %}
+                    <a class="chip" href="{{ url_for('dashboard', prodgroup3=request_params.prodgroup3, dlcp_proc=request_params.dlcp_proc, operation_name_search=request_params.operation_name_search, resource_=request_params.resource_, page_size=page_size, sort_by=request_params.sort_by, sort_dir=request_params.sort_dir, page=1) }}" title="Remove OPERATION={{ v }}">
+                        <span class="chip__key">OPERATION</span>
+                        <span class="chip__value">{{ v }}</span>
+                        <span class="chip__x" aria-hidden="true">×</span>
+                    </a>
+                    {% endfor %}
+
+                    {% if request_params.operation_name_search %}
+                    <a class="chip" href="{{ url_for('dashboard', prodgroup3=request_params.prodgroup3, dlcp_proc=request_params.dlcp_proc, operation=request_params.operation, resource_=request_params.resource_, page_size=page_size, sort_by=request_params.sort_by, sort_dir=request_params.sort_dir, page=1) }}" title="Clear OPERATION_DESC search">
+                        <span class="chip__key">OPERATION_DESC</span>
+                        <span class="chip__value">{{ request_params.operation_name_search }}</span>
+                        <span class="chip__x" aria-hidden="true">×</span>
+                    </a>
+                    {% endif %}
+
+                    {% for v in request_params.resource_ %}
+                    <a class="chip" href="{{ url_for('dashboard', prodgroup3=request_params.prodgroup3, dlcp_proc=request_params.dlcp_proc, operation=request_params.operation, operation_name_search=request_params.operation_name_search, page_size=page_size, sort_by=request_params.sort_by, sort_dir=request_params.sort_dir, page=1) }}" title="Remove RESOURCE={{ v }}">
+                        <span class="chip__key">RESOURCE</span>
+                        <span class="chip__value">{{ v }}</span>
+                        <span class="chip__x" aria-hidden="true">×</span>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
             <div class="table-meta">
                 <p><i class="bi bi-table icon-inline" aria-hidden="true"></i>Showing page {{ page }} of {{ total_pages
                     }}
@@ -161,7 +234,12 @@
                             <th>
                                 <a href="{{ url_for('dashboard', prodgroup3=request_params.prodgroup3, operation=request_params.operation, operation_name_search=request_params.operation_name_search, resource_=request_params.resource_, page_size=page_size, sort_by=column, sort_dir=next_dir, page=1) }}"
                                     class="sort-link">
-                                    {{ 'GU%' if column == 'gu' else column.replace('_', ' ').upper() }}
+                                    {{
+                                        'GU%' if column == 'gu'
+                                        else ('DLCP' if column == 'dlcp_proc'
+                                        else ('OPERATION_DESC' if column == 'operation_name'
+                                        else column.replace('_', ' ').upper()))
+                                    }}
                                     {% if request_params.sort_by == column %}
                                     <span class="sort-indicator">{{ '↓' if request_params.sort_dir == 'desc' else '↑'
                                         }}</span>
